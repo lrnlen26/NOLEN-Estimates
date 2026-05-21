@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#162127" />
+  <title>NOLEN SOLUTIONS · Estimados</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="stylesheet" href="styles.css" />
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-name">NOLEN</div>
+        <div class="brand-sub">— SOLUTIONS —</div>
+      </div>
+
+      <nav class="nav">
+        <button class="nav-item active" data-screen="dashboard"><span>⌂</span> Dashboard</button>
+        <button class="nav-item" data-screen="estimator"><span>▧</span> Estimador</button>
+        <button class="nav-item" data-screen="clients"><span>👥</span> Clientes</button>
+        <button class="nav-item" data-screen="catalog"><span>🛠</span> Servicios</button>
+        <button class="nav-item" data-screen="estimates"><span>📄</span> Estimados</button>
+        <button class="nav-item" data-screen="invoice"><span>▤</span> Invoice Formal</button>
+        <button class="nav-item" data-screen="invoices"><span>$</span> Invoices</button>
+        <button class="nav-item" data-screen="settings"><span>⚙</span> Config.</button>
+      </nav>
+
+      <div class="user-card">
+        <div class="avatar">NS</div>
+        <div>
+          <strong>Nolen Solutions</strong>
+          <small>Administrador</small>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div>
+          <h1 id="screenTitle">NOLEN SOLUTIONS · Dashboard de Estimados</h1>
+          <p id="screenSubtitle">Control visual de ventas, estado de estimados y balance pendiente</p>
+        </div>
+        <div class="top-actions">
+          <button class="ghost" id="exportDataBtn">Exportar datos</button>
+          <label class="ghost file-label">
+            Importar
+            <input type="file" id="importDataInput" accept="application/json" hidden>
+          </label>
+          <button class="primary" id="installBtn" hidden>Instalar App</button>
+        </div>
+      </header>
+
+      <section id="dashboard" class="screen active"></section>
+      <section id="estimator" class="screen"></section>
+      <section id="clients" class="screen"></section>
+      <section id="catalog" class="screen"></section>
+      <section id="estimates" class="screen"></section>
+      <section id="invoice" class="screen"></section>
+      <section id="invoices" class="screen"></section>
+      <section id="settings" class="screen"></section>
+    </main>
+  </div>
+
+  <template id="modalTemplate">
+    <div class="modal-backdrop">
+      <div class="modal">
+        <div class="modal-header">
+          <h2 id="modalTitle"></h2>
+          <button class="icon-btn" id="closeModal">×</button>
+        </div>
+        <div id="modalBody"></div>
+      </div>
+    </div>
+  </template>
+</body>
+</html>
